@@ -3,3 +3,6 @@ run:
 
 configure:
 	@dotnet restore
+
+build:
+	@dotnet build
