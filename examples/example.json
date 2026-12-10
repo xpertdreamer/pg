@@ -1,0 +1,17 @@
+{
+    "name": "example",
+    "directories": [
+        "test",
+        "target"
+    ],
+    "files": [
+        {
+            "path": "test/test.py",
+            "content": "print('Hello, World!')"
+        },
+        {
+            "path": "target/TARGET.md",
+            "content": "# {{name}}"
+        }
+    ]
+}

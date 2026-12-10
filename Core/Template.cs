@@ -1,0 +1,14 @@
+namespace Playground.Core;
+
+public class TemplateFile {
+    public string Path { get; set; } = "";
+    public string Content { get; set; } = "";
+}
+
+public class Template {
+    public string Name { get; set; } = "";
+    public List<string> Directories { get; set; } = [];
+    public List<TemplateFile> Files { get; set; } = [];
+
+    public static Template Default { get; } = new();
+}
