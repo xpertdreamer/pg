@@ -13,9 +13,9 @@ public static class ErrorMapper
     public static void Dump((string From, string Message) source)
     {
         Console.Write($"{DateTime.Now.ToString("yyyy-MM-dd_HH:mm:ss")}\t");
-        Write("{source.From} ", Clr.Yellow);
+        Write($"{source.From} ", Clr.Yellow);
         Write("raised ", Clr.White);
-        Write("'{source.Message}'\n", Clr.Red);
+        Write($"'{source.Message}'\n", Clr.Red);
         Console.ResetColor();
     }
 
