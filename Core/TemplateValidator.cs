@@ -36,11 +36,17 @@ class TemplateValidator
         return true;
     }
 
+    private bool ValidateFiles()
+    {
+
+    }
+
     public ValidationResult TryValidate(Template? t)
     {
         if (t is null)
             return ValidationResult.Fail([("Initialization", "Template is null pointer")]);
         ValidateDirectories(t.Directories);
+
         return errors.Count == 0 ? ValidationResult.Success() : ValidationResult.Fail(errors);
     }
 }

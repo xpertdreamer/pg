@@ -1,6 +1,7 @@
 ﻿using Playground.Core;
 using System.CommandLine;
 
+// TODO: command to change template name in current session
 class Pg
 {
     public static int Main(string[] args)
