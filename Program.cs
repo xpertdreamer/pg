@@ -32,12 +32,14 @@ class Pg
         Template? template = TemplateLoader.Load(name) ?? Template.Default;
         if (template == Template.Default) {
             Console.WriteLine("not found");
+            return;
         }
-        Console.WriteLine($"name: {template.Name}");
-        Console.WriteLine($"directories: {string.Join(", ", template.Directories)}");
-        Console.WriteLine($"files:");
-        foreach(var f in template.Files) {
-            Console.WriteLine($"\t{f.Path} | {f.Content}");
+        TemplateValidator validator = new TemplateValidator();
+        var result = validator.TryValidate(template);
+        if (result.errors.Count > 0)
+        {
+            foreach (var e in result.errors)
+                Console.WriteLine($"Error: {e}");
         }
     }
 }
