@@ -1,11 +1,22 @@
 namespace Playground.Utility;
 
+using Clr = ConsoleColor;
+
 public static class ErrorMapper
 {
+    private static void Write(string text, ConsoleColor color)
+    {
+        Console.ForegroundColor = color;
+        Console.Write(text);
+    }
+
     public static void Dump((string From, string Message) source)
     {
-        var timestamp = DateTime.Now.ToString("yyyy-MM-dd_HH:mm:ss");
-        Console.WriteLine($"{timestamp}\t{source.From} raised '{source.Message}'");
+        Console.Write($"{DateTime.Now.ToString("yyyy-MM-dd_HH:mm:ss")}\t");
+        Write("{source.From} ", Clr.Yellow);
+        Write("raised ", Clr.White);
+        Write("'{source.Message}'\n", Clr.Red);
+        Console.ResetColor();
     }
 
     public static void DumpAll(IReadOnlyList<(string, string)> errors)
