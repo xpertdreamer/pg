@@ -1,4 +1,5 @@
 ﻿using Playground.Core;
+using static Playground.Utility.ErrorMapper;
 using System.CommandLine;
 
 // TODO: command to change template name in current session
@@ -36,10 +37,6 @@ class Pg
         }
         TemplateValidator validator = new TemplateValidator();
         var result = validator.TryValidate(template);
-        if (result.errors.Count > 0)
-        {
-            foreach (var e in result.errors)
-                Console.WriteLine($"Error: {e}");
-        }
+        DumpAll(result.Errors);
     }
 }
