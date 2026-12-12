@@ -1,11 +1,5 @@
 namespace Playground.Core;
 
-public readonly record struct ValidationResult(bool isValid, IReadOnlyList<(string, string)> Errors)
-{
-    public static ValidationResult Success() => new(true, Array.Empty<(string, string)>());
-    public static ValidationResult Fail(IReadOnlyList<(string, string)> Errors) => new(false, Errors);
-}
-
 class TemplateValidator
 {
     private readonly List<(string, string)> Errors = [];

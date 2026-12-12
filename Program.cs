@@ -1,4 +1,5 @@
 ﻿using Playground.Core;
+using Playground.Filesystem;
 using static Playground.Utility.ErrorMapper;
 using System.CommandLine;
 
@@ -37,6 +38,18 @@ class Pg
         }
         TemplateValidator validator = new TemplateValidator();
         var result = validator.TryValidate(template);
-        DumpAll(result.Errors);
+        if (result.Errors.Count > 0)
+        {
+            DumpAll(result.Errors);
+            return;
+        }
+        DirectoryBuilder dirBuilder = new DirectoryBuilder(template.Directories);
+        // TODO: parameter with path
+        var buildingResult = dirBuilder.BuildTree(".");
+        if (buildingResult.Errors.Count > 0)
+        {
+            DumpAll(buildingResult.Errors);
+            return;
+        }
     }
 }
