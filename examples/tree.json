@@ -1,0 +1,22 @@
+{
+    "name": "tree",
+    "directories": [
+        "test",
+        "test/testing",
+        "target"
+    ],
+    "files": [
+        {
+            "path": "test/test.py",
+            "content": "print('Hello, World!')"
+        },
+        {
+            "path": "target/TARGET.md",
+            "content": "# {{name}}"
+        },
+        {
+            "path": "test/testing/test.c",
+            "content": "#include \"stdio.h\"\\nint main(void) {printf(\"Hello, World!\n\"); return 0;}"
+        }
+    ]
+}
