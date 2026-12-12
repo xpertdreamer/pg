@@ -1,6 +1,9 @@
 ﻿using Playground.Core;
 using Playground.Filesystem;
+
+using static Playground.Utility.Printer;
 using static Playground.Utility.ErrorMapper;
+
 using System.CommandLine;
 
 // TODO: command to change template name in current session
@@ -51,5 +54,6 @@ class Pg
             DumpAll(buildingResult.Errors);
             return;
         }
+        PrintTree(".");
     }
 }
